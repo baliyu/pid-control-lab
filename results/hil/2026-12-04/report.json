@@ -1,0 +1,53 @@
+{
+  "source": "board",
+  "measured_on_hardware": true,
+  "when": "2026-12-04 17:27:43",
+  "ok": false,
+  "checks": [
+    {
+      "id": "HIL-1",
+      "status": "FAIL",
+      "detail": "the board did not identify itself as feather_m0 pid: "
+    },
+    {
+      "id": "HIL-2",
+      "status": "FAIL",
+      "detail": "unknown command refused, Z acknowledged"
+    },
+    {
+      "id": "HIL-3",
+      "status": "FAIL",
+      "detail": "no 't,u,pv' capture came back after 'S500'; the board said: "
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#1: no 't,sp,u,pv' capture came back after 'R2000'; the board said: "
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#2: no 't,sp,u,pv' capture came back after 'R2000'; the board said: "
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#3: no 't,sp,u,pv' capture came back after 'R2000'; the board said: "
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R1000#4: no 't,sp,u,pv' capture came back after 'R1000'; the board said: "
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R3000#5: no 't,sp,u,pv' capture came back after 'R3000'; the board said: "
+    },
+    {
+      "id": "HIL-7",
+      "status": "FAIL",
+      "detail": "no capture arrived, so the timing could not be measured"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "source": "board",
+  "measured_on_hardware": true,
+  "when": "2026-11-27 15:38:15",
+  "ok": false,
+  "checks": [
+    {
+      "id": "HIL-1",
+      "status": "FAIL",
+      "detail": "the board did not identify itself as feather_m0 pid: # unknown command (I, Z, S<level>, R<target>)"
+    },
+    {
+      "id": "HIL-2",
+      "status": "PASS",
+      "detail": "unknown command refused, Z acknowledged"
+    },
+    {
+      "id": "HIL-3a",
+      "status": "PASS",
+      "detail": "600 rows, output 0 then 500 at sample 100 (expected 600 rows, 0 then 500)"
+    },
+    {
+      "id": "HIL-3b",
+      "status": "FAIL",
+      "detail": "resting reading 303 counts (predicted 204 +-25 %; the supervisor trips below 50)"
+    },
+    {
+      "id": "HIL-3c",
+      "status": "FAIL",
+      "detail": "the step could not be analysed: the response is too fast to measure: its time constant (1.7 ms) is under 3 samples of 1.0 ms. If this is the direct A0-to-A1 test there is no filter, so that is expected; otherwise check that the capacitor is connected, or sample faster."
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#1: overshoot 5.2 % (<= 10), settle 487 ms (<= 80), steady error 19.71 counts (<= 3)"
+    },
+    {
+      "id": "HIL-5",
+      "status": "PASS",
+      "detail": "R2000#1: output 0 to 544 per-mille (REQ-7: inside 0 to 1000)"
+    },
+    {
+      "id": "HIL-6",
+      "status": "FAIL",
+      "detail": "R2000#1: reading wobbles by 25.8 counts rms while holding (limit 6.0)"
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#2: overshoot 4.8 % (<= 10), settle 496 ms (<= 80), steady error 23.30 counts (<= 3)"
+    },
+    {
+      "id": "HIL-5",
+      "status": "PASS",
+      "detail": "R2000#2: output 0 to 542 per-mille (REQ-7: inside 0 to 1000)"
+    },
+    {
+      "id": "HIL-6",
+      "status": "FAIL",
+      "detail": "R2000#2: reading wobbles by 31.4 counts rms while holding (limit 6.0)"
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R2000#3: overshoot 4.7 % (<= 10), settle 496 ms (<= 80), steady error 16.75 counts (<= 3)"
+    },
+    {
+      "id": "HIL-5",
+      "status": "PASS",
+      "detail": "R2000#3: output 0 to 542 per-mille (REQ-7: inside 0 to 1000)"
+    },
+    {
+      "id": "HIL-6",
+      "status": "FAIL",
+      "detail": "R2000#3: reading wobbles by 21.9 counts rms while holding (limit 6.0)"
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R1000#4: overshoot 13.2 % (<= 10), settle inf ms (<= 80), steady error 24.85 counts (<= 3)"
+    },
+    {
+      "id": "HIL-5",
+      "status": "PASS",
+      "detail": "R1000#4: output 0 to 238 per-mille (REQ-7: inside 0 to 1000)"
+    },
+    {
+      "id": "HIL-6",
+      "status": "FAIL",
+      "detail": "R1000#4: reading wobbles by 31.4 counts rms while holding (limit 6.0)"
+    },
+    {
+      "id": "HIL-4",
+      "status": "FAIL",
+      "detail": "R3000#5: overshoot 1.7 % (<= 10), settle 72 ms (<= 80), steady error 13.68 counts (<= 3)"
+    },
+    {
+      "id": "HIL-5",
+      "status": "PASS",
+      "detail": "R3000#5: output 0 to 831 per-mille (REQ-7: inside 0 to 1000)"
+    },
+    {
+      "id": "HIL-6",
+      "status": "FAIL",
+      "detail": "R3000#5: reading wobbles by 16.9 counts rms while holding (limit 6.0)"
+    },
+    {
+      "id": "HIL-7",
+      "status": "PASS",
+      "detail": "first byte after 0.913 to 0.948 s (expected 0.88 to 1.00: 0.3 s rest + 600 samples at 1 kHz)"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ undefined-behaviour sanitiser), and the gains are chosen by measuring the plant 
 - [x] Gains chosen from a measured plant (`core/gains.h`, [docs/TUNING.md](docs/TUNING.md))
 - [x] Closed-loop requirements REQ-1 to REQ-7 met on the simulated plant
 - [x] On-board loop: the controller running on a Feather M0 (SAMD21, Cortex-M0+) against a real RC-filter plant (100 kOhm and 100 nF), with the captures kept in `results/board/` and compared with the PC model's predictions in [docs/ON_BOARD.md](docs/ON_BOARD.md). The plant is an electrical stand-in, not a heater, and the STM32 port is not started.
+- [x] Automated on-board test runner (`tools/hil_run.py`, checks HIL-1 to HIL-7): all 7 checks passed on the board on 2026-12-04 (`results/hil/2026-12-04c`, 21 of 21 lines). Five earlier board runs failed and are kept beside it, with the reasons in [docs/HIL.md](docs/HIL.md).
 
 ## Run it
 
@@ -66,3 +67,7 @@ Two tools check `core/` on every push and pull request (`tools/static_check.sh`,
 - The tests run on a PC (x86-64): they find logic and overflow bugs, but not timing, stack use or compiler differences on the Cortex-M0+.
 - The sample rate is fixed at 100 Hz; jitter in the real sample period is not modelled.
 - Static analysis (see above) covers `core/` with CERT-style checks, not MISRA C, and found no real defect: it cannot show timing, stack use or behaviour on the Cortex-M0+.
+
+## On-board test runner (hardware-in-the-loop style)
+
+`tools/hil_run.py` flashes nothing but drives the Feather over USB serial, captures the step and closed-loop runs, and scores them against written limits (HIL-1 to HIL-7). `python tools/hil_run.py --sim` runs the same checks against the PC model; `--port` runs them on the board. See docs/HIL.md, including what a pass does not show.

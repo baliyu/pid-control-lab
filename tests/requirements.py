@@ -31,3 +31,20 @@ REQ5_MAX_RECOVERY_S = 1.0            # back within +-2 % of the step size after 
 REQ6_MAX_RESUME_S = 1.5              # after it comes back, the process value is back within +-2 % of the step size
 
 # REQ-7: the output is always inside 0 to 1000 (every scenario above is checked for this)
+
+# HIL-1 to HIL-7: what the hardware-in-the-loop runner (tools/hil_run.py) checks on a board. These numbers come from docs/ON_BOARD.md and the PC model of the RC
+# circuit (docs/ON_BOARD.md says a gain or time constant within about 20 % of the prediction is normal for 5 % resistors and 10 to 20 % ceramic capacitors).
+# They are written down before the runner has been used on the board. HIL_MAX_NOISE_STD is a judgement call (see docs/HIL.md), and the capture-time window is
+# provisional until it has been seen on real hardware.
+HIL_ROWS = 600                       # rows in every capture the sketch prints (N_OPEN and N_CLOSED in feather_m0.ino)
+HIL_REST_COUNTS = 204.0              # predicted resting reading (output 0, DAC at 5 %)
+HIL_REST_TOLERANCE = 0.25            # fraction of the prediction; the supervisor trips below 50 counts, so a low reading is also a safety problem
+HIL_GAIN = 3.48                      # predicted plant gain, counts per per-mille
+HIL_TAU_S = 0.010                    # predicted time constant, seconds (100 kOhm x 100 nF)
+HIL_PLANT_TOLERANCE = 0.20           # fraction, for the gain and the time constant
+HIL_MAX_DELAY_S = 0.003              # the RC circuit has no transport delay: a few ms means the loop or the ADC is slower than assumed
+HIL_MAX_NOISE_STD = 6.0              # counts, standard deviation of the reading over the last 0.3 s of a closed-loop run
+HIL_CAPTURE_S = 0.9                  # the sketch rests for 0.3 s, then records 600 samples at 1 kHz: the first byte of a capture arrives after this long
+HIL_CAPTURE_EARLY_S = 0.02           # the first byte cannot arrive much earlier than that (the loop cannot run faster than 1 kHz)
+HIL_CAPTURE_LATE_S = 0.10            # ... and a loop whose iterations take more than 1 ms stretches the capture: allowed lateness, seconds
+HIL_REPEATS = 3                      # closed-loop runs per session; every one must meet REQ-1 (scaled)
